@@ -1,7 +1,7 @@
 
-from MathematicalApps import * 
-from Games import * 
-from EveryDayApps import * 
+from Project.MathematicalApps import * 
+from Project.Games import * 
+from Project.EveryDayApps import * 
 
 
 def show_title(text):
@@ -24,8 +24,8 @@ def math_menu():
         print("------------------------- MATHEMATICAL APPLICATIONS --------------------------- ")
         while True:
             try:
-                choice = int(input(" 1- Multiplication Table", " 2- Number of Days Converter"))
-                if not 1 <= choice <= 2 :
+                choice = int(input(f" 0- exit   /   1- Multiplication Table   /   2- Number of Days Converter  :  "))
+                if not 0 <= choice <= 2 :
                     raise ValueError
                 break
             except (ValueError, TypeError):
@@ -37,6 +37,8 @@ def math_menu():
         elif choice == 2:
             days_converter()
             pause()
+        elif choice == 0 :
+            break 
 
 
 def games_menu():
@@ -46,8 +48,8 @@ def games_menu():
         print("------------------------- GAMES AND ENTERTAINMENT -------------------------------- ")
         while True:
             try:
-                choice = int(input(" 1- Number Guessing Game", " 2- Quiz Game"))
-                if not 1 <= choice <= 2 :
+                choice = int(input(f" 0- Exit   /   1- Number Guessing Game   /   2- Quiz Game  :  "))
+                if not 0 <= choice <= 2 :
                     raise ValueError
                 break
             except (ValueError, TypeError):
@@ -59,6 +61,8 @@ def games_menu():
         elif choice == 2:
             quiz_game()
             pause()
+        elif choice == 0 :
+            break
 
 
 def everyday_menu():
@@ -68,8 +72,8 @@ def everyday_menu():
         print("------------------------ EVERYDAY APPLICATIONS ------------------------------------- ")
         while True:
             try:
-                choice = int(input(" 1- Restaurant Ordering System", " 2- Parking Fee Calculator"))
-                if not 1 <= choice <= 2 :
+                choice = int(input(f" 0- Exit   /    1- Restaurant Ordering System   /   2- Parking Fee Calculator  :  "))
+                if not 0 <= choice <= 2 :
                     raise ValueError
                 break
             except (ValueError, TypeError):
@@ -81,6 +85,8 @@ def everyday_menu():
         elif choice == 2:
             parking_fee()
             pause()
+        elif choice == 0 :
+            break
 
 
 while True:

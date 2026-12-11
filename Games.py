@@ -1,8 +1,8 @@
 
-from Menu import show_title
 import random 
 
 def number_guessing_game():
+    from Project.Menu import show_title
     """Project 11: the player tries to guess a random number."""
     show_title("NUMBER GUESSING GAME")
 
@@ -15,9 +15,9 @@ def number_guessing_game():
     while attempts < max_attempts and not found:
         while True :
             try:
-                guess = int(input(f"Attempt {attempts + 1}: your guess? ", 1, 100))
+                guess = int(input(f"Attempt {attempts + 1}: your guess? "))
                 if not 1 <= guess <= 100:
-                    return ValueError
+                    raise ValueError
                 break
             except (ValueError, TypeError):
                 print("Invalid geussing value try again with a value where :  0 <= value <= 100 : ")
@@ -37,6 +37,7 @@ def number_guessing_game():
 
 
 def quiz_game():
+    from Project.Menu import show_title
     """Project 13: ask questions, check the answers and give a final score."""
     show_title("QUIZ GAME")
     # Deux tuples "paralleles" : la question i correspond a la reponse i

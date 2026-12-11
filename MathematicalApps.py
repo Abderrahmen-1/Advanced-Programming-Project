@@ -1,7 +1,6 @@
 
-from Menu import show_title
-
 def multiplication_table():
+    from Project.Menu import show_title
     """Project 5: display the multiplication table of a number."""
 
     show_title("MULTIPLICATION TABLE")
@@ -29,6 +28,7 @@ def multiplication_table():
 
 
 def days_converter():
+    from Project.Menu import show_title
     """Project 6: convert a number of days into years, months and days."""
     show_title("NUMBER OF DAYS CONVERTER")
     print("(approximation: 1 year = 365 days, 1 month = 30 days)")

@@ -1,7 +1,6 @@
 
-from Menu import show_title
-
 def restaurant_ordering():
+    from Project.Menu import show_title
     """Project 24: display a menu, take orders and calculate the final price."""
 
     show_title("RESTAURANT ORDERING SYSTEM")
@@ -19,12 +18,19 @@ def restaurant_ordering():
         print("  0. Finish the order")
 
         while True:
-            choice = input("Your choice: ").strip().lower()
-            if choice not in dishes:
+            choice = input("Your choice: ( enter 'done' if there is no orders ) ").strip().lower()
+            if choice == 'done':
+                break 
+            elif choice not in [dish.lower() for dish in dishes] :
                 print(f"please select a dish from {dishes} : ")
-            else :
+            elif choice in [select[0] for select in selected]:
+                print("order already token ")
+            else:
                 break 
 
+        if choice == 'done':
+            break 
+            
         while True:
             try :
                 quantity = int(input("Quantity (1-20): "))
@@ -35,16 +41,17 @@ def restaurant_ordering():
                 print("Invalid quantity value please choice between ( 1 - 20 ) :")
 
         for i in range(0, len(dishes)):
-            if dishes[i] == choice:
+            if dishes[i].lower() == choice:
                 dish = i
-            break 
+                break 
 
-        line_price = prices[dish] * quantity
-        total += line_price
-        receipt += f"  {quantity} x {prices[dish]} = {line_price} DA\n"
-        print(f"  Added: {quantity} x {dish}")
-        
-        selected.append((choice, quantity, line_price))
+        if dish:
+            line_price = prices[dish] * quantity
+            total += line_price
+            receipt += f"  {quantity} x {prices[dish]} = {line_price} DA\n"
+            print(f"  Added: {quantity} x {prices[dish]}")
+            
+            selected.append((choice, quantity, line_price))
 
         while True :
             try:
@@ -58,23 +65,31 @@ def restaurant_ordering():
         if other_dish == 'no':
             break 
 
-    
-    if total == 0:
-        print("\nNo order. See you next time!")
-    else:
-        discount = 0
-        if total >= 3000:
-            discount = total * 10 // 100       # 10 % de remise
-        show_title("BILL")
-        print(receipt, end="")
-        print("-" * 40)
-        print(f"  {'Subtotal '} {total} DA")
-        if discount > 0:
-            print(f"  {'Discount (10%) '}{-discount } DA")
-        print(f"  {'TOTAL '}{total - discount } DA")
+    if selected :
+        if total == 0:
+            print("\nNo order. See you next time!")
+        else:
+            discount = 0
+            if total >= 3000:
+                discount = total * 10 // 100       # 10 % de remise
+            show_title("BILL")
+            print(receipt, end="")
+            print("-" * 40)
+            print(f"  {'Subtotal '} {total} DA")
+            if discount > 0:
+                print(f"  {'Discount (10%) '}{-discount } DA")
+            print(f"  {'TOTAL '}{total - discount } DA")
+
+
+        for tup in selected:
+            print(f"{tup[0] } - {tup[1] } - {tup[2] }  ")
+
+        print(f"Total = {total } with discount = {discount if discount else 0 }  ")
+        print(f"You should pay {total - discount } DA ")
 
 
 def parking_fee():
+    from Project.Menu import show_title
     """Project 26: calculate the parking fee from the time parked."""
     show_title("PARKING FEE CALCULATOR")
 
@@ -84,8 +99,8 @@ def parking_fee():
     print("       maximum: 800 DA per day")
     print("Every started hour is paid.\n")
 
-    hours = ask_int("Hours parked (0-23): ", 0, 23)
-    minutes = ask_int("Extra minutes (0-59): ", 0, 59)
+    hours = input("Hours parked (0-23): ")
+    minutes = input("Extra minutes (0-59): ")
     total_minutes = hours * 60 + minutes
 
     if total_minutes <= 15:
