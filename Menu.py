@@ -1,8 +1,7 @@
 
 from Project.MathematicalApps import * 
 from Project.Games import * 
-from Project.EveryDayApps import * 
-
+from Project.EveryDayApps import *
 
 def show_title(text):
     """Display a title inside a frame."""
@@ -24,21 +23,39 @@ def math_menu():
         print("------------------------- MATHEMATICAL APPLICATIONS --------------------------- ")
         while True:
             try:
-                choice = int(input(f" 0- exit   /   1- Multiplication Table   /   2- Number of Days Converter  :  "))
-                if not 0 <= choice <= 2 :
+                choice = int(input(f""" 
+                0- exit   /   3- Check Prime Number   /   5- Multiplication Table   /   6- Number of Days Converter
+                8- Calculate the BMI   /   10- Quadratic Equation Solver  """))
+                if not 0 <= choice <= 10 :
                     raise ValueError
                 break
             except (ValueError, TypeError):
-                print("Invalid value please choice a value from [1 - 2]  : ")
+                print("Invalid value please choice a value from [0 - 10]  : ")
 
-        if choice == 1:
-            multiplication_table()
-            pause()
-        elif choice == 2:
-            days_converter()
-            pause()
-        elif choice == 0 :
+        if choice == 0 :
             break 
+        
+        match choice:
+            case 3 :
+                check_prime()
+                pause()
+                break 
+            case 5 : 
+                multiplication_table()
+                pause()
+                break
+            case 6 :
+                days_converter()
+                pause()
+                break 
+            case 8 :
+                BMI_calcolator()
+                pause()
+                break 
+            case 10:
+                Quadratic_Equation_Solver()
+                pause()
+                break 
 
 
 def games_menu():
@@ -48,21 +65,39 @@ def games_menu():
         print("------------------------- GAMES AND ENTERTAINMENT -------------------------------- ")
         while True:
             try:
-                choice = int(input(f" 0- Exit   /   1- Number Guessing Game   /   2- Quiz Game  :  "))
-                if not 0 <= choice <= 2 :
+                choice = int(input(f""" 
+                    0- Exit   /   1- Number Guessing Game   /   3- Quiz Game   /   4- Random Password Generator
+                    6- Coin Toss Simulator   /   10- Mathematical Challenge Game      """))
+                if not 0 <= choice <= 10 :
                     raise ValueError
                 break
             except (ValueError, TypeError):
-                print("Invalid value please choice a value from [1 - 2]  : ")
+                print("Invalid value please choice a value from [0 - 10]  : ")
 
-        if choice == 1:
-            number_guessing_game()
-            pause()
-        elif choice == 2:
-            quiz_game()
-            pause()
-        elif choice == 0 :
-            break
+        if choice == 0 :
+            break 
+
+        match choice:
+            case 1:
+                number_guessing_game()
+                pause()
+                break 
+            case 3:
+                quiz_game()
+                pause()
+                break 
+            case 4:
+                Random_Password_Generator()
+                pause()
+                break 
+            case 6:
+                Coin_Toss_Simulator()
+                pause()
+                break 
+            case 10:
+                Mathematical_Challenge_Game()
+                pause()
+                break 
 
 
 def everyday_menu():
@@ -72,23 +107,38 @@ def everyday_menu():
         print("------------------------ EVERYDAY APPLICATIONS ------------------------------------- ")
         while True:
             try:
-                choice = int(input(f" 0- Exit   /    1- Restaurant Ordering System   /   2- Parking Fee Calculator  :  "))
-                if not 0 <= choice <= 2 :
+                choice = int(input(f""" 
+                                0- Exit   /   3- Shopping Bill Calculator   /   4- Restaurant Ordering System   /   6- Parking Fee Calculator  
+                                8- SIMPLE BANK ACCOUNT
+                                """))
+                if not 0 <= choice <= 10 :
                     raise ValueError
                 break
             except (ValueError, TypeError):
-                print("Invalid value please choice a value from [1 - 2]  : ")
+                print("Invalid value please choice a value from [0 - 10]  : ")
+
+        if choice == 0 :
+            break 
+
+        match choice:
+            case 3:
+                Shopping_Bill_Calculator()
+                pause()
+                break
+            case 4:
+                restaurant_ordering()
+                pause()
+                break
+            case 6:
+                parking_fee()
+                pause()
+                break
+            case 8:
+                Simple_Bank_Account()
+                pause()
+                break 
+
         
-        if choice == 1:
-            restaurant_ordering()
-            pause()
-        elif choice == 2:
-            parking_fee()
-            pause()
-        elif choice == 0 :
-            break
-
-
 while True:
     while True:
         try :
