@@ -374,3 +374,4 @@ def calculate_age_frombirth_year():
 
     # Display the result
     print(f"You are {age} years old.")
+

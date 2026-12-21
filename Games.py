@@ -3,7 +3,6 @@ import secrets
 import string
 
 
-
 def number_guessing_game():
     from Project.Menu import show_title
     """Project 11: The player tries to guess a randomly generated number."""

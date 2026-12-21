@@ -472,6 +472,72 @@ def electricity_bill():
     print(f"Total:       {total:.2f} DA")
 
 
+# ==========================================================
+# Tâche 29 : Cinema Ticket Booking
+# ==========================================================
+
+def cinema_booking():
+    """Choose a movie, book seats and pay the total price."""
+    print("\n--- Cinema Ticket Booking ---")
+
+    seats_left = 20   # places disponibles dans la salle
+    total = 0         # montant total à payer
+
+    while True:
+        # Afficher les films
+        print("\nMovies:")
+        print("1. Action movie   - 500 DA")
+        print("2. Comedy movie   - 400 DA")
+        print("3. Cartoon movie  - 300 DA")
+        print("0. Finish and pay")
+        print("Seats left:", seats_left)
+
+        choice = input("Your choice: ").strip()
+
+        if choice == "0":
+            break
+        elif choice == "1":
+            movie = "Action movie"
+            price = 500
+        elif choice == "2":
+            movie = "Comedy movie"
+            price = 400
+        elif choice == "3":
+            movie = "Cartoon movie"
+            price = 300
+        else:
+            print("Invalid choice, try again.")
+            continue
+
+        # Nombre de places : un nombre entier positif
+        seats = input("How many seats? ").strip()
+        while not seats.isdigit() or int(seats) == 0:
+            seats = input("Please enter a positive whole number: ").strip()
+        seats = int(seats)
+
+        # Vérifier qu'il reste assez de places
+        if seats > seats_left:
+            print("Sorry, only", seats_left, "seats left.")
+            continue
+
+        # Réduction de 10% pour 5 places ou plus
+        cost = seats * price
+        if seats >= 5:
+            cost = cost * 0.9
+            print("Group discount: -10%")
+
+        seats_left -= seats
+        total += cost
+        print(f"Booked {seats} seat(s) for {movie}: {cost:.0f} DA")
+
+        if seats_left == 0:
+            print("The cinema is full!")
+            break
+
+    print(f"\nTotal to pay: {total:.0f} DA")
+    print("Thank you, enjoy the movie!")
+
+
 def ATM_simulator():
     from Project.Menu import show_title
 

@@ -226,6 +226,10 @@ def everyday_menu():
                 Simple_Bank_Account()
                 pause()
                 break 
+            case 9 :
+                cinema_booking()
+                pause()
+                break
             case 10 :
                 library_book_tracker()
                 pause()
