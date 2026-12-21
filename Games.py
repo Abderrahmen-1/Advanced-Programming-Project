@@ -370,3 +370,42 @@ def hangman():
             print("Wrong letter!")
 
     print(f"\nGame over. The word was '{secret}'.")
+
+def dice_simulator():
+    from Project.Menu import show_title
+    """PROJECT:15 Simulate rolling a six-sided die."""
+    show_title("DICE SIMULATOR")
+
+    while True:
+        input("Press Enter to roll the die...")
+        result = random.randint(1, 6)
+        print(f"You rolled a {result}!")
+        if result == 6:
+            print("Congratulations! You rolled the highest number!")
+        
+
+        choice = input("Roll again? (yes/no): ").strip().lower()
+        if choice != 'yes':
+            print("Thanks for playing!")
+            break
+
+def generator_lottery_numbers():
+    from Project.Menu import show_title
+    """PROJECT:18 Generate a set of random lottery numbers."""
+    show_title("LOTTERY NUMBER GENERATOR")
+
+    while True:
+        # Generate 6 unique random numbers between 1 and 49
+        lottery_numbers = sorted(random.sample(range(1, 50), 6))
+        print(f"Your lottery numbers are: {lottery_numbers}")
+        if lottery_numbers == [1, 2, 3, 4, 5, 6]:
+            print("Congratulations! You have the winning combination!")
+        elif lottery_numbers == [7, 14, 21, 28, 35, 42]:
+            print("Wow! You have the lucky numbers!")
+        else:
+            print("Better luck next time!")
+
+        choice = input("Generate another set? (yes/no): ").strip().lower()
+        if choice != 'yes':
+            print("Good luck with your lottery tickets!")
+            break

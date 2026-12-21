@@ -1,5 +1,47 @@
 import math
 
+def simple_calculator():
+    from Project.Menu import show_title
+    """Project 1: A simple calculator that performs basic arithmetic operations."""
+    show_title("SIMPLE CALCULATOR")
+
+    while True:
+        try:
+            # Ask the user for two numbers
+            num1 = float(input("Enter the first number: "))
+            num2 = float(input("Enter the second number: "))
+
+            # Ask the user for an operation
+            operation = input("Choose an operation (+, -, *, /): ")
+
+            # Perform the chosen operation
+            if operation == "+":
+                result = num1 + num2
+            elif operation == "-":
+                result = num1 - num2
+            elif operation == "*":
+                result = num1 * num2
+            elif operation == "/":
+                if num2 == 0:
+                    raise ZeroDivisionError("Cannot divide by zero.")
+                result = num1 / num2
+            else:
+                raise ValueError("Invalid operation.")
+
+            # Display the result
+            print(f"The result of {num1} {operation} {num2} is: {result}")
+            break
+
+        except (ValueError, TypeError):
+            print("Invalid input! Please enter valid numbers and choose the same type of operation (+, -, *, /).")
+
+        except ValueError as ve:
+            print(f"Error: {ve}. Please try again.")
+        except ZeroDivisionError as zde:
+            print(f"Error: {zde}. Please try again.")
+        except Exception as e:
+            print(f"An unexpected error occurred: {e}. Please try again.")
+
 def multiplication_table():
     from Project.Menu import show_title
     """Project 5: Display the multiplication table of a number."""
@@ -280,3 +322,55 @@ def temperature_converter():
         else:
             celsius = (temp - 32) * 5 / 9
             print(f"{temp} °F = {celsius:.2f} °C")
+
+def factorial_number():
+    from Project.Menu import show_title
+    """Project 4: Calculate the factorial of a number."""
+
+    show_title("FACTORIAL CALCULATOR")
+
+    # Ask for a non-negative integer
+    while True:
+        try:
+            number = int(input("Enter a non-negative integer: "))
+
+            if number < 0:
+                raise ValueError
+
+            break
+
+        except (ValueError, TypeError):
+            print("Invalid input! Please enter a non-negative integer.")
+
+    # Calculate the factorial using math.factorial
+    result = math.factorial(number)
+
+    # Display the result
+    print(f"The factorial of {number} is: {result}")
+
+def calculate_age_frombirth_year():
+    from Project.Menu import show_title
+    """Project 9: Calculate age from birth year."""
+
+    show_title("AGE CALCULATOR")
+
+    # Ask for the birth year
+    while True:
+        try:
+            birth_year = int(input("Enter your birth year (e.g., 1990): "))
+
+            if birth_year < 1900 or birth_year > 2026:
+                raise ValueError
+
+            break
+
+        except (ValueError, TypeError):
+            print("Invalid input! Please enter a valid year between 1900 and 2026.")
+
+    # Calculate the age
+    current_year = 2026
+    age = current_year - birth_year
+
+    # Display the result
+    print(f"You are {age} years old.")
+

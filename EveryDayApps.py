@@ -470,5 +470,189 @@ def electricity_bill():
     print(f"Energy cost: {cost:.2f} DA")
     print(f"Tax (19%):   {tax:.2f} DA")
     print(f"Total:       {total:.2f} DA")
+def ATM_simulator():
+    from Project.Menu import show_title
+
+    """Project 22: Simulate an ATM with basic banking operations."""
+
+    show_title("ATM SIMULATOR")
+
+    # Initialize the bank account with a zero balance.
+    account = {
+        'Balance': 0
+    }
+
+    while True:
+        try:
+            # Display the available ATM operations.
+            print("""
+                    0 - Exit
+                    1 - Check Balance
+                    2 - Deposit Money
+                    3 - Withdraw Money
+            """)
+
+            # Ask the user to select an operation.
+            choice = int(input("Choose the operation you want to perform: "))
+
+            # Validate the selected operation.
+            if not 0 <= choice <= 3:
+                raise ValueError
+
+            if choice == 0:
+                print("Thank you for using our ATM simulator!")
+                break
+
+            # Display the current account balance.
+            elif choice == 1:
+                print(f"Your current balance is: {account['Balance']} DA\n")
+
+            # Deposit money into the account.
+            elif choice == 2:
+                while True:
+                    try:
+                        deposit = float(input("Enter the amount you want to deposit: "))
+
+                        # A deposit must be strictly positive.
+                        if deposit <= 0:
+                            raise ValueError
+
+                        break
+
+                    except (ValueError, TypeError):
+                        print("Invalid deposit amount. Please enter a positive value.")
+
+                # Update the account balance.
+                account['Balance'] += deposit
+
+                print("Money deposited successfully!")
+                print(f"Your new balance is: {account['Balance']} DA")
+
+            # Withdraw money from the account.
+            else:
+                while True:
+                    try:
+                        withdraw = float(input("Enter the amount you want to withdraw: "))
+
+                        # A withdrawal must be strictly positive.
+                        if withdraw <= 0:
+                            raise ValueError
+
+                        # Check whether the account has enough money.
+                        elif withdraw > account['Balance']:
+                            print("Insufficient funds. Please enter a smaller amount.")
+
+                        else:
+                            break
+
+                    except (ValueError, TypeError):
+                        print("Invalid withdrawal amount. Please try again.")
+
+                # Update the account balance after the withdrawal.
+                account['Balance'] -= withdraw
+
+                print("Money withdrawn successfully!")
+                print(f"Your new balance is: {account['Balance']} DA")
+
+        except (ValueError, TypeError):
+            print("Invalid choice. Please enter a number between 0 and 3.")
+
+def calculate_employee_salary():
+    from Project.Menu import show_title
+
+    """Project 27: Calculate the salary of an employee based on hours worked and hourly rate."""
+
+    show_title("EMPLOYEE SALARY CALCULATOR")
+
+    while True:
+        try:
+            # Ask for the number of hours worked.
+            hours_worked = float(input("Enter the number of hours worked: "))
+
+            if hours_worked < 0:
+                raise ValueError
+
+            break
+
+        except (ValueError, TypeError):
+            print("Invalid input. Please enter a non-negative number.")
+
+    while True:
+        try:
+            # Ask for the hourly rate.
+            hourly_rate = float(input("Enter the hourly rate (DA): "))
+
+            if hourly_rate < 0:
+                raise ValueError
+
+            break
+
+        except (ValueError, TypeError):
+            print("Invalid input. Please enter a non-negative number.")
+
+    # Calculate the gross salary.
+    gross_salary = hours_worked * hourly_rate
+
+    # Calculate deductions (for example, 10% tax).
+    deductions = gross_salary * 0.10
+    net_salary = gross_salary - deductions
+
+    # Display the salary details.
+    print(f"\nGross Salary: {gross_salary:.2f} DA")
+    print(f"Deductions (10%): {deductions:.2f} DA")
+    print(f"Net Salary: {net_salary:.2f} DA")
 
 
+def library_book_tracker():
+    from Project.Menu import show_title
+
+    """Project 30: Track borrowed books and their return dates."""
+
+    show_title("LIBRARY BOOK TRACKER")
+
+    borrowed_books = []  # List to store borrowed books and their return dates.
+
+    while True:
+        print("""
+                0 - Exit
+                1 - Borrow a Book
+                2 - Return a Book
+                3 - View Borrowed Books
+        """)
+
+        try:
+            choice = int(input("Choose an operation: "))
+
+            if choice == 0:
+                print("Thank you for using the Library Book Tracker!")
+                break
+
+            elif choice == 1:
+                book_title = input("Enter the title of the book to borrow: ").strip()
+                return_date = input("Enter the return date (YYYY-MM-DD): ").strip()
+                borrowed_books.append((book_title, return_date))
+                print(f"Book '{book_title}' borrowed successfully. Return by {return_date}.")
+
+            elif choice == 2:
+                book_title = input("Enter the title of the book to return: ").strip()
+                for book in borrowed_books:
+                    if book[0].lower() == book_title.lower():
+                        borrowed_books.remove(book)
+                        print(f"Book '{book_title}' returned successfully.")
+                        break
+                else:
+                    print(f"No record found for '{book_title}'.")
+
+            elif choice == 3:
+                if not borrowed_books:
+                    print("No books currently borrowed.")
+                else:
+                    print("\n--- Borrowed Books ---")
+                    for book in borrowed_books:
+                        print(f"Title: {book[0]}, Return Date: {book[1]}")
+
+            else:
+                print("Invalid choice. Please select a valid operation.")
+
+        except ValueError:
+            print("Invalid input. Please enter a number corresponding to an operation (0-3).")
