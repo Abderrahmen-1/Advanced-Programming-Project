@@ -24,8 +24,19 @@ def math_menu():
         while True:
             try:
                 choice = int(input(f""" 
-                0- exit   /   3- Check Prime Number   /   5- Multiplication Table   /   6- Number of Days Converter
-                8- Calculate the BMI   /   10- Quadratic Equation Solver  """))
+                0- exit      
+                1-           
+                2- Even or Odd check      
+                3- Check Prime Number      
+                4-      
+                5- Multiplication Table      
+                6- Number of Days Converter     
+                7- Temperature Converter      
+                8- Calculate the BMI      
+                9-            
+                10- Quadratic Equation Solver  
+                
+                choice a number :   """))
                 if not 0 <= choice <= 10 :
                     raise ValueError
                 break
@@ -36,6 +47,10 @@ def math_menu():
             break 
         
         match choice:
+            case 2 :
+                even_odd_detector()
+                pause()
+                break
             case 3 :
                 check_prime()
                 pause()
@@ -48,6 +63,10 @@ def math_menu():
                 days_converter()
                 pause()
                 break 
+            case 7 :
+                temperature_converter()
+                pause()
+                break
             case 8 :
                 BMI_calcolator()
                 pause()
@@ -66,8 +85,19 @@ def games_menu():
         while True:
             try:
                 choice = int(input(f""" 
-                    0- Exit   /   1- Number Guessing Game   /   3- Quiz Game   /   4- Random Password Generator
-                    6- Coin Toss Simulator   /   10- Mathematical Challenge Game      """))
+                    0- Exit     
+                    1- Number Guessing Game      
+                    2- Rock Paper Scissors      
+                    3- Quiz Game      
+                    4- Random Password Generator      
+                    5-          
+                    6- Coin Toss Simulator      
+                    7- Guess the Word         
+                    8-             
+                    9- Hangman      
+                    10- Mathematical Challenge Game     
+                     
+                    choice a number :    """))
                 if not 0 <= choice <= 10 :
                     raise ValueError
                 break
@@ -82,6 +112,10 @@ def games_menu():
                 number_guessing_game()
                 pause()
                 break 
+            case 2 :
+                rock_paper_scissors()
+                pause()
+                break
             case 3:
                 quiz_game()
                 pause()
@@ -94,6 +128,14 @@ def games_menu():
                 Coin_Toss_Simulator()
                 pause()
                 break 
+            case 7 :
+                guess_the_word()
+                pause()
+                break
+            case 9 :
+                hangman()
+                pause()
+                break
             case 10:
                 Mathematical_Challenge_Game()
                 pause()
@@ -108,9 +150,20 @@ def everyday_menu():
         while True:
             try:
                 choice = int(input(f""" 
-                                0- Exit   /   3- Shopping Bill Calculator   /   4- Restaurant Ordering System   /   6- Parking Fee Calculator  
-                                8- SIMPLE BANK ACCOUNT
-                                """))
+                                0- Exit   
+                                1- Student Grade Calculator      
+                                2-     
+                                3- Shopping Bill Calculator     
+                                4- Restaurant Ordering System      
+                                5- Electricity Bill Calculator      
+                                6- Parking Fee Calculator      
+                                7-       
+                                8- Simple Bank Calculator      
+                                9-             
+                                10- 
+                                
+                                
+                                choice a number  : """))
                 if not 0 <= choice <= 10 :
                     raise ValueError
                 break
@@ -121,12 +174,20 @@ def everyday_menu():
             break 
 
         match choice:
+            case 1 :
+                grade_calculator()
+                pause()
+                break
             case 3:
                 Shopping_Bill_Calculator()
                 pause()
                 break
             case 4:
                 restaurant_ordering()
+                pause()
+                break
+            case 5 :
+                electricity_bill()
                 pause()
                 break
             case 6:
@@ -147,7 +208,7 @@ while True:
             print("  2. Games and Entertainment")
             print("  3. Everyday Applications")
             print("  0. Quit")
-            choice = int(input("Choose a category (0 - 3): "))
+            choice = int(input("Choose a category (0 - 3) : "))
             if not 0 <= choice <= 3 :
                 raise ValueError
             break 
