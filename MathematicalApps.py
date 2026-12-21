@@ -1,5 +1,6 @@
 import math
 
+
 def simple_calculator():
     from Project.Menu import show_title
     """Project 1: A simple calculator that performs basic arithmetic operations."""
@@ -373,4 +374,3 @@ def calculate_age_frombirth_year():
 
     # Display the result
     print(f"You are {age} years old.")
-

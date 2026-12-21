@@ -470,6 +470,8 @@ def electricity_bill():
     print(f"Energy cost: {cost:.2f} DA")
     print(f"Tax (19%):   {tax:.2f} DA")
     print(f"Total:       {total:.2f} DA")
+
+
 def ATM_simulator():
     from Project.Menu import show_title
 
@@ -556,6 +558,7 @@ def ATM_simulator():
 
         except (ValueError, TypeError):
             print("Invalid choice. Please enter a number between 0 and 3.")
+            
 
 def calculate_employee_salary():
     from Project.Menu import show_title

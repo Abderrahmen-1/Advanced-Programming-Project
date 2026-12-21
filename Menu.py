@@ -28,12 +28,12 @@ def math_menu():
                 1- Simple Calculator     
                 2- Even or Odd check      
                 3- Check Prime Number      
-                4-Factorial Calculator      
+                4- Factorial Calculator      
                 5- Multiplication Table      
                 6- Number of Days Converter     
                 7- Temperature Converter      
                 8- Calculate the BMI      
-                9-Age Calculator         
+                9- Age Calculator         
                 10- Quadratic Equation Solver  
                 
                 choice a number :   """))
@@ -47,6 +47,10 @@ def math_menu():
             break 
         
         match choice:
+            case 1 :
+                simple_calculator()
+                pause()
+                break
             case 2 :
                 even_odd_detector()
                 pause()
@@ -55,6 +59,10 @@ def math_menu():
                 check_prime()
                 pause()
                 break 
+            case 4 :
+                factorial_number()
+                pause()
+                break
             case 5 : 
                 multiplication_table()
                 pause()
@@ -71,7 +79,11 @@ def math_menu():
                 BMI_calcolator()
                 pause()
                 break 
-            case 10:
+            case 9 :
+                calculate_age_frombirth_year()
+                pause()
+                break
+            case 10 :
                 Quadratic_Equation_Solver()
                 pause()
                 break 
@@ -90,13 +102,13 @@ def games_menu():
                     2- Rock Paper Scissors      
                     3- Quiz Game      
                     4- Random Password Generator      
-                    5-Dice Simulator
+                    5- Dice Simulator
                     6- Coin Toss Simulator      
                     7- Guess the Word         
                     8- Random LotteryNumber Generator            
                     9- Hangman      
                     10- Mathematical Challenge Game     
-                     
+ 
                     choice a number :    """))
                 if not 0 <= choice <= 10 :
                     raise ValueError
@@ -124,12 +136,20 @@ def games_menu():
                 Random_Password_Generator()
                 pause()
                 break 
+            case 5 :
+                dice_simulator()
+                pause()
+                break
             case 6:
                 Coin_Toss_Simulator()
                 pause()
                 break 
             case 7 :
                 guess_the_word()
+                pause()
+                break
+            case 8 :
+                generator_lottery_numbers()
                 pause()
                 break
             case 9 :
@@ -162,8 +182,8 @@ def everyday_menu():
                                 9- Cinema Ticket Booking           
                                 10- Library Book Tracker
                                 
-                                
                                 choice a number  : """))
+                
                 if not 0 <= choice <= 10 :
                     raise ValueError
                 break
@@ -178,11 +198,15 @@ def everyday_menu():
                 grade_calculator()
                 pause()
                 break
-            case 3:
+            case 2 :
+                ATM_simulator()
+                pause()
+                break
+            case 3 :
                 Shopping_Bill_Calculator()
                 pause()
                 break
-            case 4:
+            case 4 :
                 restaurant_ordering()
                 pause()
                 break
@@ -190,14 +214,22 @@ def everyday_menu():
                 electricity_bill()
                 pause()
                 break
-            case 6:
+            case 6 :
                 parking_fee()
                 pause()
                 break
-            case 8:
+            case 7 :
+                calculate_employee_salary()
+                pause()
+                break
+            case 8 :
                 Simple_Bank_Account()
                 pause()
                 break 
+            case 10 :
+                library_book_tracker()
+                pause()
+                break
 
         
 while True:
