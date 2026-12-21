@@ -25,15 +25,15 @@ def math_menu():
             try:
                 choice = int(input(f""" 
                 0- exit      
-                1-           
+                1- Simple Calculator     
                 2- Even or Odd check      
                 3- Check Prime Number      
-                4-      
+                4-Factorial Calculator      
                 5- Multiplication Table      
                 6- Number of Days Converter     
                 7- Temperature Converter      
                 8- Calculate the BMI      
-                9-            
+                9-Age Calculator         
                 10- Quadratic Equation Solver  
                 
                 choice a number :   """))
@@ -90,10 +90,10 @@ def games_menu():
                     2- Rock Paper Scissors      
                     3- Quiz Game      
                     4- Random Password Generator      
-                    5-          
+                    5-Dice Simulator
                     6- Coin Toss Simulator      
                     7- Guess the Word         
-                    8-             
+                    8- Random LotteryNumber Generator            
                     9- Hangman      
                     10- Mathematical Challenge Game     
                      
@@ -152,15 +152,15 @@ def everyday_menu():
                 choice = int(input(f""" 
                                 0- Exit   
                                 1- Student Grade Calculator      
-                                2-     
+                                2- ATM Simulator
                                 3- Shopping Bill Calculator     
                                 4- Restaurant Ordering System      
                                 5- Electricity Bill Calculator      
                                 6- Parking Fee Calculator      
-                                7-       
+                                7- Employee Salary Calculator    
                                 8- Simple Bank Calculator      
-                                9-             
-                                10- 
+                                9- Cinema Ticket Booking           
+                                10- Library Book Tracker
                                 
                                 
                                 choice a number  : """))
